@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FBEEDEF6-52FD-8C65-4525-19BD1914BB7C}|Assembly-CSharp.csproj|c:\\users\\jaron\\desktop\\study\\1e year\\programmingfundamentals\\pf_project\\assets\\spawnwalls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBEEDEF6-52FD-8C65-4525-19BD1914BB7C}|Assembly-CSharp.csproj|solutionrelative:assets\\spawnwalls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBEEDEF6-52FD-8C65-4525-19BD1914BB7C}|Assembly-CSharp.csproj|c:\\users\\jaron\\desktop\\study\\1e year\\programmingfundamentals\\pf_project\\assets\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBEEDEF6-52FD-8C65-4525-19BD1914BB7C}|Assembly-CSharp.csproj|solutionrelative:assets\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBEEDEF6-52FD-8C65-4525-19BD1914BB7C}|Assembly-CSharp.csproj|C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\assets\\startgamescript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBEEDEF6-52FD-8C65-4525-19BD1914BB7C}|Assembly-CSharp.csproj|solutionrelative:assets\\startgamescript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SpawnWalls.cs",
+              "DocumentMoniker": "C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\Assets\\SpawnWalls.cs",
+              "RelativeDocumentMoniker": "Assets\\SpawnWalls.cs",
+              "ToolTip": "C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\Assets\\SpawnWalls.cs",
+              "RelativeToolTip": "Assets\\SpawnWalls.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T10:01:48.139Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Player.cs",
+              "DocumentMoniker": "C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\Assets\\Player.cs",
+              "RelativeDocumentMoniker": "Assets\\Player.cs",
+              "ToolTip": "C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\Assets\\Player.cs",
+              "RelativeToolTip": "Assets\\Player.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAACkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T09:14:44.705Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StartGameScript.cs",
+              "DocumentMoniker": "C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\Assets\\StartGameScript.cs",
+              "RelativeDocumentMoniker": "Assets\\StartGameScript.cs",
+              "ToolTip": "C:\\Users\\jaron\\Desktop\\Study\\1e Year\\ProgrammingFundamentals\\PF_Project\\Assets\\StartGameScript.cs",
+              "RelativeToolTip": "Assets\\StartGameScript.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T09:01:17.328Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
