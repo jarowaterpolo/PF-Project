@@ -6,9 +6,6 @@ public class Player : MonoBehaviour
     private Rigidbody rb;
 
     private float Spd;
-    private float RotToggle;
-    private int RotState;
-    private Quaternion PlayerRot;
 
     public float MVSpd;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,7 +14,6 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
         rb.transform.rotation = Quaternion.Euler(0, 0, 0);
-        RotState = 1;
     }
 
     // Update is called once per frame
@@ -44,4 +40,5 @@ public class Player : MonoBehaviour
         rb.AddForce(movement);
     }
 
+    
 }
