@@ -5,6 +5,20 @@ TagManager:
   serializedVersion: 3
   tags:
   - Wall
+  - Bullet
+  - Enemy
+  - PlayerAudio
+  - EnemyAudio
+  - ShootAudio
+  - SpeedUpPickup
+  - SpeedUI
+  - ShieldUI
+  - ShieldPickup
+  - SpeedUpAudio1
+  - SlowDownAudio1
+  - ShieldUpAudio
+  - ShieldHitAudio
+  - SettingsMenu
   layers:
   - Default
   - TransparentFX
