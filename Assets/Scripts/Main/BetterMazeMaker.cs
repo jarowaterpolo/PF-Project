@@ -96,7 +96,7 @@ public class BetterMazeMaker : MonoBehaviour
 
                 //PowerUps
                 float PowerUpChance = Random.Range(1, 101);
-                if (PowerUpChance >= 100 /*0 testing purposes*/  - 5 * GameManager.PowerUpSpawnMult)
+                if (PowerUpChance >= 100 /*0 testing purposes*/  - 5 * GameManager.Instance.PowerUpSpawnMult)
                 {
                     if (!(x == 20 * ChangeMazeMult && z == 20 * ChangeMazeMult))
                     {
@@ -107,7 +107,7 @@ public class BetterMazeMaker : MonoBehaviour
                 //Enemies
 
                 //Deleting enemy offset Vector3 - enemyoffset
-                if (GameManager./*Instance.*/BossStage == 1)
+                if (GameManager.Instance.BossStage == 1)
                 {
                     if (!(x == 20 * ChangeMazeMult && z == 20 * ChangeMazeMult))
                     {
@@ -118,7 +118,7 @@ public class BetterMazeMaker : MonoBehaviour
                 else
                 { 
                     float EnemyChance = Random.Range(1, 101);
-                    if (EnemyChance >= 75 /*0 testing purposes*/  - 5 * GameManager.EnemySpawnMult)
+                    if (EnemyChance >= 75 /*0 testing purposes*/  - 5 * GameManager.Instance.EnemySpawnMult)
                     {
                         if (!(x == 20 * ChangeMazeMult && z == 20 * ChangeMazeMult))
                         {

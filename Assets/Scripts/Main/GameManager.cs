@@ -31,11 +31,14 @@ public class GameManager : MonoBehaviour
 
     //Time
     //S1
-    public float TimeSpentInMazeZ { get; private set; } // property
-    public static float TimeSpentInMaze;
-    public TMP_Text InGameTimeText;
+    //public float TimeSpentInMazeZ { get; private set; } // property
+    //public static float TimeSpentInMaze;
+    private float TimeSpentInMaze;
+
+
+    private TMP_Text InGameTimeText;
     //S2
-    public TMP_Text timeText;
+    private TMP_Text timeText;
     private float min;
     private float sec;
 
@@ -43,15 +46,16 @@ public class GameManager : MonoBehaviour
     private float InGameMin;
     private float InGameSec;
 
-    public TMP_Text distanceToFinish;
+    private TMP_Text distanceToFinish;
     private float Distance;
 
-    public TMP_Text StagesTillBossAppearsText;
+    private TMP_Text StagesTillBossAppearsText;
 
 
     //MazeCount
-    public TMP_Text MazeResultText;
-    [HideInInspector] public int MazeCount = 0;
+    private TMP_Text MazeResultText;
+    //[HideInInspector] 
+    public int MazeCount = 0;
     [HideInInspector] public int FinishedMazes = 0;
     [HideInInspector] public int FailedMazes = 0;
     //public static int MazeCount = 0;
@@ -59,11 +63,11 @@ public class GameManager : MonoBehaviour
     //public static int FailedMazes = 0;
 
     //Stage
-    //public int Stage = 1;
-    //public int BossStage;
+    public int Stage = 1;
+    public int BossStage;
 
-    public static int Stage = 1;
-    public static int BossStage;
+    //public static int Stage = 1;
+    //public static int BossStage;
 
     //Scene Number
     [HideInInspector] public int SceneNumber;
@@ -71,11 +75,11 @@ public class GameManager : MonoBehaviour
     //public static int SceneNumber;
 
     //Difficulty Shit
-    //public int EnemySpawnMult = 0;
-    //public int PowerUpSpawnMult = 20;
+    public int EnemySpawnMult = 0;
+    public int PowerUpSpawnMult = 20;
 
-    public static int EnemySpawnMult = 0;
-    public static int PowerUpSpawnMult = 20;
+    //public static int EnemySpawnMult = 0;
+    //public static int PowerUpSpawnMult = 20;
 
     //enemies
     public GameObject[] Enemy;
@@ -87,31 +91,33 @@ public class GameManager : MonoBehaviour
 
     //finishes
     /*[SerializeField]*/ private GameObject[] Finishes;
-    [SerializeField] private List<Transform> finishTransforms = new List<Transform>();
+    /*[SerializeField]*/ private List<Transform> finishTransforms = new List<Transform>();
 
     //Game Pause
     public bool GamePaused = false;
     //still double check if this^ works
     //public static bool GamePaused = false;
     private GameObject SettingsMenu;
-    public TMP_Text MazeSizeText;
+    [HideInInspector] public TMP_Text MazeSizeText;
 
     //Audio
     public AudioMixer MasterVolume;
-    //public float SavedVolume;
-    public static float SavedVolume;
+    public float SavedVolume;
+    //public static float SavedVolume;
 
     //settings menu reset
-    public bool GetSettingsMenu = true;
+    [HideInInspector] public bool GetSettingsMenu = true;
     void Start()
     {
         Instance.SceneNumber = SceneManager.GetActiveScene().buildIndex;
 
         if (Instance.SceneNumber == 1)
         {
-            MasterVolume.SetFloat("MusicVolume", SavedVolume);
-            /*Instance.*/TimeSpentInMaze = 0;
-            MazeCount++;
+            MasterVolume.SetFloat("MusicVolume", Instance.SavedVolume);
+            Instance.TimeSpentInMaze = 0;
+            Debug.Log("Maze Count = " + Instance.MazeCount + "+1");
+            Instance.MazeCount++;
+            Debug.Log("Maze Count = " + Instance.MazeCount);
 
             UpdateMazeSizeMultText();
         }
@@ -119,21 +125,21 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("second start is run");
             MasterVolume.GetFloat("MusicVolume", out float Volume);
-            SavedVolume = Volume;
+            Instance.SavedVolume = Volume;
             MasterVolume.SetFloat("MusicVolume", 0);
             //Time
             CalculateTime();
             timeText.text = "you did it in " + min + " minutes and " + sec + " seconds";
             //Count
             MazeResultText.text = "you have played: \n" +
-                  MazeCount + " mazes\n" +
-                  FinishedMazes + " finished\n" +
-                  FailedMazes + " failed";
+                  Instance.MazeCount + " mazes\n" +
+                  Instance.FinishedMazes + " finished\n" +
+                  Instance.FailedMazes + " failed";
         }
         else
         {
             MasterVolume.GetFloat("MusicVolume", out float Volume);
-            SavedVolume = Volume;
+            Instance.SavedVolume = Volume;
             MasterVolume.SetFloat("MusicVolume", 0);
         }
     }
@@ -149,7 +155,7 @@ public class GameManager : MonoBehaviour
 
             if (Instance.GamePaused != true)
             {
-                /*Instance.*/ TimeSpentInMaze += Time.deltaTime;
+                Instance.TimeSpentInMaze += Time.deltaTime;
                 TimerTextInGame();
             }
 
@@ -161,6 +167,9 @@ public class GameManager : MonoBehaviour
             {
                 //Debug.Log("tab pressed");
                 DevStageChange();
+                Instance.GamePaused = false;
+                Instance.GetSettingsMenu = true;
+                GatherSceneObjects(1);
             }
             else if (Input.GetKeyDown(KeyCode.F11))
             {
@@ -194,7 +203,7 @@ public class GameManager : MonoBehaviour
                 GatherSceneObjects(2);
 
                 MasterVolume.GetFloat("MusicVolume", out float Volume);
-                SavedVolume = Volume;
+                Instance.SavedVolume = Volume;
                 MasterVolume.SetFloat("MusicVolume", 0);
                 //Time
                 CalculateTime();
@@ -203,16 +212,16 @@ public class GameManager : MonoBehaviour
                 sec = 0;
                 //Count
                 MazeResultText.text = "you have played: \n" +
-                      MazeCount + " mazes\n" +
-                      FinishedMazes + " finished\n" +
-                      FailedMazes + " failed";
+                      Instance.MazeCount + " mazes\n" +
+                      Instance.FinishedMazes + " finished\n" +
+                      Instance.FailedMazes + " failed";
             }
         }
     }
 
     public void CalculateTime()
     {
-        sec = /*Instance.*/TimeSpentInMaze;
+        sec = Instance.TimeSpentInMaze;
 
         while (sec >= 60)
         {
@@ -225,7 +234,7 @@ public class GameManager : MonoBehaviour
 
     void TimerTextInGame()
     {
-        InGameSec = /*Instance.*/TimeSpentInMaze;
+        InGameSec = Instance.TimeSpentInMaze;
 
         while (InGameSec >= 60)
         {
@@ -265,7 +274,7 @@ public class GameManager : MonoBehaviour
     
     void StagesTillBossAppears()
     {
-        float BossAppearsIn = 5 - (/*Instance.*/Stage % 5);
+        float BossAppearsIn = 5 - (Instance.Stage % 5);
         if (BossAppearsIn == 5)
         {
             BossAppearsIn = 0;
@@ -316,12 +325,12 @@ public class GameManager : MonoBehaviour
                 distanceToFinish = GameObject.FindGameObjectWithTag("DistanceText").GetComponent<TMP_Text>();
                 StagesTillBossAppearsText = GameObject.FindGameObjectWithTag("BossStageText").GetComponent<TMP_Text>();
 
-                if (GetSettingsMenu == true)
+                if (Instance.GetSettingsMenu == true)
                 {
                     SettingsMenu = GameObject.FindGameObjectWithTag("SettingsMenu");
                     MazeSizeText = GameObject.FindGameObjectWithTag("MainMazeSizeText").GetComponent<TMP_Text>();
                     SettingsMenu.SetActive(false);
-                    GetSettingsMenu = false;
+                    Instance.GetSettingsMenu = false;
                 }
                 break;
 
@@ -334,24 +343,23 @@ public class GameManager : MonoBehaviour
 
     public static void DevStageChange()
     {
-        /*Instance.*/Stage += 1;
-        Instance.
-        FinishedMazes++;
-        EnemySpawnMult++;
-        PowerUpSpawnMult--;
+        Instance.Stage += 1;
+        Instance.FinishedMazes++;
+        Instance.EnemySpawnMult++;
+        Instance.PowerUpSpawnMult--;
 
         //boss stage management
-        if (/*Instance.*/Stage % 5 == 0)
+        if (Instance.Stage % 5 == 0)
         {
-            /*Instance.*/BossStage = 1;
-            Debug.Log("Boss Instance.Stage Activated its now = " + /*Instance.*/BossStage);
+            Instance.BossStage = 1;
+            Debug.Log("Boss Instance.Stage Activated its now = " + Instance.BossStage);
         }
         else
         {
-            /*Instance.*/BossStage = 0;
+            Instance.BossStage = 0;
         }
         //
-        Debug.Log("the stage changed to " + /*Instance.*/Stage + " by dev key");
+        Debug.Log("the stage changed to " + Instance.Stage + " by dev key");
         SceneManager.LoadScene(1);
     }
 

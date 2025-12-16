@@ -7,5 +7,7 @@ public class SwitchScene : MonoBehaviour
     public void DoSwitchScene()
     {
         SceneManager.LoadScene(SceneNumberChange);
+        GameManager.Instance.GamePaused = false;
+        GameManager.Instance.GetSettingsMenu = true;
     }
 }

@@ -3518,6 +3518,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b7378a6afb8ea64693b0cb537939e7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  TimeSpentInMaze: 0
   InGameTimeText: {fileID: 459984036}
   timeText: {fileID: 0}
   distanceToFinish: {fileID: 1660410713}
@@ -3526,15 +3527,23 @@ MonoBehaviour:
   MazeCount: 0
   FinishedMazes: 0
   FailedMazes: 0
+  Stage: 1
+  BossStage: 0
   SceneNumber: 0
+  EnemySpawnMult: 0
+  PowerUpSpawnMult: 20
   Enemy:
   - {fileID: 3884305686890751173, guid: 9bfc2ea5afff5074ea4f09008e7a033f, type: 3}
   - {fileID: 3884305686890751173, guid: dfdc6da461606bc42941870a0c768d86, type: 3}
+  - {fileID: 1709379418938941053, guid: f4931eb553e072d429efef45f33d07af, type: 3}
   BossEnemies:
   - {fileID: 3884305686890751173, guid: cb66feb43c5a63144beef9ccfab4c0bc, type: 3}
+  finishTransforms: []
   GamePaused: 0
   MazeSizeText: {fileID: 1974252365}
   MasterVolume: {fileID: 24100000, guid: 14655dcadc78a684e81b9b8ee2291477, type: 2}
+  SavedVolume: 0
+  GetSettingsMenu: 1
 --- !u!1 &1131302037
 GameObject:
   m_ObjectHideFlags: 0
