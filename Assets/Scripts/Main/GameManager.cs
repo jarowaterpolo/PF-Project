@@ -13,8 +13,11 @@ public class GameManager : MonoBehaviour
     static GameManager instance;
     private void Awake() {
         if (instance == null) {
+            Debug.Log("Creating new game manager singleton");
             instance = this;
+            DontDestroyOnLoad(gameObject);
         } else if ( instance != this ) {
+            Debug.Log("There's already a game manager singleton - destroying new manager");
             Destroy(this);
         }
     }
@@ -28,7 +31,7 @@ public class GameManager : MonoBehaviour
 
     //Time
     //S1
-    //public float TimeSpentInMaze;
+    public float TimeSpentInMazeZ { get; private set; } // property
     public static float TimeSpentInMaze;
     public TMP_Text InGameTimeText;
     //S2
@@ -48,12 +51,12 @@ public class GameManager : MonoBehaviour
 
     //MazeCount
     public TMP_Text MazeResultText;
-    //public int MazeCount = 0;
-    //public int FinishedMazes = 0;
-    //public int FailedMazes = 0;
-    public static int MazeCount = 0;
-    public static int FinishedMazes = 0;
-    public static int FailedMazes = 0;
+    [HideInInspector] public int MazeCount = 0;
+    [HideInInspector] public int FinishedMazes = 0;
+    [HideInInspector] public int FailedMazes = 0;
+    //public static int MazeCount = 0;
+    //public static int FinishedMazes = 0;
+    //public static int FailedMazes = 0;
 
     //Stage
     //public int Stage = 1;
@@ -63,7 +66,7 @@ public class GameManager : MonoBehaviour
     public static int BossStage;
 
     //Scene Number
-    public int SceneNumber;
+    [HideInInspector] public int SceneNumber;
     //still double check if this^ works
     //public static int SceneNumber;
 
@@ -83,38 +86,25 @@ public class GameManager : MonoBehaviour
     private Transform playerTransform;
 
     //finishes
-    [SerializeField] private GameObject[] Finishes;
-    public List<Transform> finishTransforms = new List<Transform>();
+    /*[SerializeField]*/ private GameObject[] Finishes;
+    [SerializeField] private List<Transform> finishTransforms = new List<Transform>();
 
     //Game Pause
     public bool GamePaused = false;
     //still double check if this^ works
     //public static bool GamePaused = false;
-    public GameObject SettingsMenu;
+    private GameObject SettingsMenu;
     public TMP_Text MazeSizeText;
 
     //Audio
     public AudioMixer MasterVolume;
     //public float SavedVolume;
     public static float SavedVolume;
+
+    //settings menu reset
+    public bool GetSettingsMenu = true;
     void Start()
     {
-        Player = GameObject.FindGameObjectWithTag("Player");
-        if (Player != null)
-        {
-            playerTransform = Player.transform;
-        }
-
-        Finishes = GameObject.FindGameObjectsWithTag("Finish");
-        if (Finishes != null)
-        {
-            for (int i = 0; i < Finishes.Length; i++)
-            {
-                Debug.Log("trying to set finish transform " + i + " to finishes.transform" + i);
-                finishTransforms.Add(Finishes[i].transform);
-            }
-        }
-
         Instance.SceneNumber = SceneManager.GetActiveScene().buildIndex;
 
         if (Instance.SceneNumber == 1)
@@ -127,6 +117,7 @@ public class GameManager : MonoBehaviour
         }
         else if (Instance.SceneNumber == 2)
         {
+            Debug.Log("second start is run");
             MasterVolume.GetFloat("MusicVolume", out float Volume);
             SavedVolume = Volume;
             MasterVolume.SetFloat("MusicVolume", 0);
@@ -145,19 +136,17 @@ public class GameManager : MonoBehaviour
             SavedVolume = Volume;
             MasterVolume.SetFloat("MusicVolume", 0);
         }
-
-        if (Instance.SceneNumber == 1)
-        {
-            SettingsMenu = GameObject.FindGameObjectWithTag("SettingsMenu");
-
-            SettingsMenu.SetActive(false);
-        }
     }
 
     void Update()
     {
+        Instance.SceneNumber = SceneManager.GetActiveScene().buildIndex;
+
+        Debug.Log("scene number = " + Instance.SceneNumber);
         if (Instance.SceneNumber == 1)
         {
+            GatherSceneObjects(1);
+
             if (Instance.GamePaused != true)
             {
                 /*Instance.*/ TimeSpentInMaze += Time.deltaTime;
@@ -186,7 +175,7 @@ public class GameManager : MonoBehaviour
                 switch (Instance.GamePaused)
                 {
                     case true:
-                        Instance.GamePaused = false;
+                        Instance.GamePaused = false; // maybe: Time.timeScale
                         SettingsMenu.SetActive(false);
                         break;
                     case false:
@@ -199,7 +188,25 @@ public class GameManager : MonoBehaviour
         }
         else if (Instance.SceneNumber == 2) 
         {
+            int i = 0;
+            if (i < 1)
+            {
+                GatherSceneObjects(2);
 
+                MasterVolume.GetFloat("MusicVolume", out float Volume);
+                SavedVolume = Volume;
+                MasterVolume.SetFloat("MusicVolume", 0);
+                //Time
+                CalculateTime();
+                timeText.text = "you did it in " + min + " minutes and " + sec + " seconds";
+                min = 0;
+                sec = 0;
+                //Count
+                MazeResultText.text = "you have played: \n" +
+                      MazeCount + " mazes\n" +
+                      FinishedMazes + " finished\n" +
+                      FailedMazes + " failed";
+            }
         }
     }
 
@@ -283,10 +290,53 @@ public class GameManager : MonoBehaviour
         MazeSizeText.text = "The maze will be multiplied by " + BetterMazeMaker.ChangeMazeMult + " in size when you enter the next stage \n(default 1 = 5x5 maze)";
     }
 
+    void GatherSceneObjects(int i)
+    {
+        switch (i)
+        {
+            case 1:
+                Player = GameObject.FindGameObjectWithTag("Player");
+                if (Player != null)
+                {
+                    playerTransform = Player.transform;
+                }
+
+                Finishes = GameObject.FindGameObjectsWithTag("Finish");
+                if (Finishes != null)
+                {
+                    finishTransforms.Clear();
+                    for (int j = 0; j < Finishes.Length; j++)
+                    {
+                        Debug.Log("trying to set finish transform " + j + " to finishes.transform" + j);
+                        finishTransforms.Add(Finishes[j].transform);
+                    }
+                }
+
+                InGameTimeText = GameObject.FindGameObjectWithTag("MainTimeText").GetComponent<TMP_Text>();
+                distanceToFinish = GameObject.FindGameObjectWithTag("DistanceText").GetComponent<TMP_Text>();
+                StagesTillBossAppearsText = GameObject.FindGameObjectWithTag("BossStageText").GetComponent<TMP_Text>();
+
+                if (GetSettingsMenu == true)
+                {
+                    SettingsMenu = GameObject.FindGameObjectWithTag("SettingsMenu");
+                    MazeSizeText = GameObject.FindGameObjectWithTag("MainMazeSizeText").GetComponent<TMP_Text>();
+                    SettingsMenu.SetActive(false);
+                    GetSettingsMenu = false;
+                }
+                break;
+
+            case 2:
+                timeText = GameObject.FindGameObjectWithTag("EndTimeText").GetComponent<TMP_Text>();
+                MazeResultText = GameObject.FindGameObjectWithTag("EndMazeText").GetComponent<TMP_Text>();
+                break;
+        }
+    }
+
     public static void DevStageChange()
     {
         /*Instance.*/Stage += 1;
-        /*Instance.*/FinishedMazes++;
+        Instance.
+        FinishedMazes++;
         EnemySpawnMult++;
         PowerUpSpawnMult--;
 

@@ -9,7 +9,9 @@ public class FinishMaze : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            GameManager./*Instance.*/FinishedMazes++;
+            GameManager.
+                Instance.
+                FinishedMazes++;
             GameManager.EnemySpawnMult++;
             GameManager.PowerUpSpawnMult--;
             GameManager./*Instance.*/Stage++;

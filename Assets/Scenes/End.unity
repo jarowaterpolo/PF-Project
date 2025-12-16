@@ -131,8 +131,8 @@ GameObject:
   - component: {fileID: 255481696}
   - component: {fileID: 255481695}
   m_Layer: 5
-  m_Name: GameLogText
-  m_TagString: Untagged
+  m_Name: AmountMazesText
+  m_TagString: EndMazeText
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1038,8 +1038,8 @@ GameObject:
   - component: {fileID: 1554322638}
   - component: {fileID: 1554322637}
   m_Layer: 5
-  m_Name: RunFinishText
-  m_TagString: Untagged
+  m_Name: TimeText
+  m_TagString: EndTimeText
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1421,7 +1421,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1891242922
 Transform:
   m_ObjectHideFlags: 0
@@ -1449,7 +1449,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b7378a6afb8ea64693b0cb537939e7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TimeSpentInMaze: 0
   InGameTimeText: {fileID: 0}
   timeText: {fileID: 1554322637}
   distanceToFinish: {fileID: 0}
@@ -1458,11 +1457,11 @@ MonoBehaviour:
   MazeCount: 0
   FinishedMazes: 0
   FailedMazes: 0
+  SceneNumber: 0
   Enemy: []
   BossEnemies: []
-  Finishes: []
-  finishTransforms: []
-  SettingsMenu: {fileID: 0}
+  GamePaused: 0
+  MazeSizeText: {fileID: 0}
   MasterVolume: {fileID: 24100000, guid: 14655dcadc78a684e81b9b8ee2291477, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

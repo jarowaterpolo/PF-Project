@@ -1115,7 +1115,7 @@ GameObject:
   - component: {fileID: 459984036}
   m_Layer: 5
   m_Name: Timer
-  m_TagString: Untagged
+  m_TagString: MainTimeText
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3499,12 +3499,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1110625606}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1597215423}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1110625608
 MonoBehaviour:
@@ -3523,16 +3523,16 @@ MonoBehaviour:
   distanceToFinish: {fileID: 1660410713}
   StagesTillBossAppearsText: {fileID: 1410813153}
   MazeResultText: {fileID: 0}
+  MazeCount: 0
+  FinishedMazes: 0
+  FailedMazes: 0
   SceneNumber: 0
   Enemy:
   - {fileID: 3884305686890751173, guid: 9bfc2ea5afff5074ea4f09008e7a033f, type: 3}
   - {fileID: 3884305686890751173, guid: dfdc6da461606bc42941870a0c768d86, type: 3}
   BossEnemies:
   - {fileID: 3884305686890751173, guid: cb66feb43c5a63144beef9ccfab4c0bc, type: 3}
-  Finishes: []
-  finishTransforms: []
   GamePaused: 0
-  SettingsMenu: {fileID: 0}
   MazeSizeText: {fileID: 1974252365}
   MasterVolume: {fileID: 24100000, guid: 14655dcadc78a684e81b9b8ee2291477, type: 2}
 --- !u!1 &1131302037
@@ -4117,7 +4117,7 @@ GameObject:
   - component: {fileID: 1410813153}
   m_Layer: 5
   m_Name: StagesTillBoss
-  m_TagString: Untagged
+  m_TagString: BossStageText
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5377,7 +5377,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 179870864}
-  - {fileID: 1110625607}
   - {fileID: 2143248296}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5394,7 +5393,7 @@ GameObject:
   - component: {fileID: 1660410713}
   m_Layer: 5
   m_Name: DistanceTracker
-  m_TagString: Untagged
+  m_TagString: DistanceText
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5938,7 +5937,7 @@ GameObject:
   - component: {fileID: 1974252365}
   m_Layer: 5
   m_Name: GameInfoMazeSize
-  m_TagString: Untagged
+  m_TagString: MainMazeSizeText
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6525,6 +6524,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 705507995}
   - {fileID: 1597215423}
+  - {fileID: 1110625607}
   - {fileID: 1205409373}
   - {fileID: 1306313549}
   - {fileID: 2039466661}

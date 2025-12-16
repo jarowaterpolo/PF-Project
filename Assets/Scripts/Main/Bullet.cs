@@ -16,6 +16,8 @@ public class Bullet : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //float time = 
+        //GameManager.Instance.TimeSpentInMazeZ = 4; 
         if (GameManager.Instance.GamePaused == true)
         {
             return;

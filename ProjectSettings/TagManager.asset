@@ -19,6 +19,12 @@ TagManager:
   - ShieldUpAudio
   - ShieldHitAudio
   - SettingsMenu
+  - EndTimeText
+  - EndMazeText
+  - MainTimeText
+  - DistanceText
+  - BossStageText
+  - MainMazeSizeText
   layers:
   - Default
   - TransparentFX

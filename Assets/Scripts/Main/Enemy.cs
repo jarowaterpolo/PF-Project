@@ -107,7 +107,10 @@ public class Enemy : MonoBehaviour
 
             if(Player.ShieldActive == false)
             {
-                GameManager./*Instance.*/FailedMazes++; // TODO: it would be better to keep track in a "GameManager" script (or something) - public static vars everywhere isn't great
+                GameManager.
+                    Instance.
+                    FailedMazes++; 
+                // TODO: it would be better to keep track in a "GameManager" script (or something) - public static vars everywhere isn't great
                                            // Btw, theoretically two enemies could collide with the player in the same (physics) frame. Then what?
                 SceneManager.LoadScene(0);
             }
