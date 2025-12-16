@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,7 +8,20 @@ public class SwitchScene : MonoBehaviour
     public void DoSwitchScene()
     {
         SceneManager.LoadScene(SceneNumberChange);
-        GameManager.Instance.GamePaused = false;
-        GameManager.Instance.GetSettingsMenu = true;
+        StartCoroutine(InvokeAfterLoaded());
+
     }
+
+    private IEnumerator InvokeAfterLoaded()
+    {
+        // Wait until the scene is fully loaded
+        yield return null;
+
+        // Wait until GameManager.Instance exists
+        while (GameManager.Instance == null)
+            yield return null;
+
+        GameManager.Instance.ToMainScene();
+    }
+
 }

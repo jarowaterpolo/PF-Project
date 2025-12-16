@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -26,10 +27,19 @@ public class FinishMaze : MonoBehaviour
                 GameManager.Instance.BossStage = 0;
             }
             //
-
-            GameManager.Instance.GamePaused = false;
-            GameManager.Instance.GetSettingsMenu = true;
             SceneManager.LoadScene(GameManager.Instance.SceneNumber + 1);
+            StartCoroutine(InvokeAfterLoaded());
+
         }
+    }
+
+    private IEnumerator InvokeAfterLoaded()
+    {
+        // Wait until the scene is fully loaded
+        yield return null;
+
+        yield return new WaitForSeconds(1f);
+
+        GameManager.Instance.ToMainScene();
     }
 }

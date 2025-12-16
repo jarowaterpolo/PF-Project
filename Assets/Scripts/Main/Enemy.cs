@@ -1,10 +1,11 @@
 using NUnit.Framework;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
-using System.Collections;
+using static UnityEngine.GraphicsBuffer;
 
 public class Enemy : MonoBehaviour
 {
@@ -111,6 +112,7 @@ public class Enemy : MonoBehaviour
                 // TODO: it would be better to keep track in a "GameManager" script (or something) - public static vars everywhere isn't great
                 // Btw, theoretically two enemies could collide with the player in the same (physics) frame. Then what?
                 GameManager.Instance.MazeCount++;
+                GameManager.Instance.settingMenuDeactivated = false;
                 SceneManager.LoadScene(0);
             }
             else
@@ -167,7 +169,10 @@ public class Enemy : MonoBehaviour
 
     void RotateTowardsPlayer()
     {
-        transform.LookAt(playerTransform);
+        var rotation = Quaternion.LookRotation(playerTransform.position - transform.position);
+        transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 1);
+
+        //transform.LookAt(playerTransform);
         if (Logging == EnumRegistry.EnemyDebugLogging.On)
         {
             Debug.Log("Tracking");

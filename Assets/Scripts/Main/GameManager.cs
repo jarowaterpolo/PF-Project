@@ -63,8 +63,8 @@ public class GameManager : MonoBehaviour
     //public static int FailedMazes = 0;
 
     //Stage
-    public int Stage = 1;
-    public int BossStage;
+    [HideInInspector] public int Stage = 1;
+    [HideInInspector] public int BossStage;
 
     //public static int Stage = 1;
     //public static int BossStage;
@@ -75,8 +75,8 @@ public class GameManager : MonoBehaviour
     //public static int SceneNumber;
 
     //Difficulty Shit
-    public int EnemySpawnMult = 0;
-    public int PowerUpSpawnMult = 20;
+    [HideInInspector] public int EnemySpawnMult = 0;
+    [HideInInspector] public int PowerUpSpawnMult = 20;
 
     //public static int EnemySpawnMult = 0;
     //public static int PowerUpSpawnMult = 20;
@@ -98,6 +98,7 @@ public class GameManager : MonoBehaviour
     //still double check if this^ works
     //public static bool GamePaused = false;
     private GameObject SettingsMenu;
+    [HideInInspector] public bool settingMenuDeactivated = false;
     [HideInInspector] public TMP_Text MazeSizeText;
 
     //Audio
@@ -153,10 +154,31 @@ public class GameManager : MonoBehaviour
         {
             GatherSceneObjects(1);
 
-            if (Instance.GamePaused != true)
+            //if (Instance.GamePaused != true)
+            //{
+                
+            //    if (SettingsMenu.activeSelf != false)
+            //    {
+            //        SettingsMenu.SetActive(false);
+            //    }
+            //}
+
+            switch (Instance.GamePaused)
             {
-                Instance.TimeSpentInMaze += Time.deltaTime;
-                TimerTextInGame();
+                case true:
+                    SettingsMenu.SetActive(true);
+                    Instance.settingMenuDeactivated = false;
+                    break;
+                case false:
+                    if (Instance.settingMenuDeactivated == false)
+                    {
+                        SettingsMenu.SetActive(false);
+                        Instance.settingMenuDeactivated = true;
+                    }
+                    Instance.TimeSpentInMaze += Time.deltaTime;
+                    TimerTextInGame();
+                    break;
+
             }
 
             GetClosestFinish();
@@ -168,7 +190,7 @@ public class GameManager : MonoBehaviour
                 //Debug.Log("tab pressed");
                 DevStageChange();
                 Instance.GamePaused = false;
-                Instance.GetSettingsMenu = true;
+                //Instance.GetSettingsMenu = true;
                 GatherSceneObjects(1);
             }
             else if (Input.GetKeyDown(KeyCode.F11))
@@ -185,11 +207,11 @@ public class GameManager : MonoBehaviour
                 {
                     case true:
                         Instance.GamePaused = false; // maybe: Time.timeScale
-                        SettingsMenu.SetActive(false);
+                        //SettingsMenu.SetActive(false);
                         break;
                     case false:
                         Instance.GamePaused = true;
-                        SettingsMenu.SetActive(true);
+                        //SettingsMenu.SetActive(true);
                         break;
 
                 }
@@ -329,7 +351,7 @@ public class GameManager : MonoBehaviour
                 {
                     SettingsMenu = GameObject.FindGameObjectWithTag("SettingsMenu");
                     MazeSizeText = GameObject.FindGameObjectWithTag("MainMazeSizeText").GetComponent<TMP_Text>();
-                    SettingsMenu.SetActive(false);
+                    //SettingsMenu.SetActive(false);
                     Instance.GetSettingsMenu = false;
                 }
                 break;
@@ -339,6 +361,12 @@ public class GameManager : MonoBehaviour
                 MazeResultText = GameObject.FindGameObjectWithTag("EndMazeText").GetComponent<TMP_Text>();
                 break;
         }
+    }
+
+    public void ToMainScene()
+    {
+        Instance.GamePaused = false;
+        Instance.GetSettingsMenu = true;
     }
 
     public static void DevStageChange()
