@@ -5,21 +5,21 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour 
 {
     /// <summary>
     /// public static GameManager instance;
     /// </summary>
     static GameManager instance;
-    private GameManager() {
-        if (instance == null)
-        {
+    private void Awake() {
+        if (instance == null) {
             instance = this;
-        } else
-        {
+        } else if ( instance != this ) {
             Destroy(this);
         }
     }
+
+
 
     public static GameManager Instance => instance;
 

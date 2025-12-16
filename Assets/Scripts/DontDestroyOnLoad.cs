@@ -4,7 +4,7 @@ public class DontDestroyOnLoad : MonoBehaviour
 {
     static DontDestroyOnLoad instance;
 
-    private DontDestroyOnLoad()
+    private void Awake()
     {
         if (instance == null)
         {
