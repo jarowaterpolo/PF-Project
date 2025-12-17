@@ -170,7 +170,7 @@ public class Enemy : MonoBehaviour
     void RotateTowardsPlayer()
     {
         var rotation = Quaternion.LookRotation(playerTransform.position - transform.position);
-        transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 1);
+        transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime);
 
         //transform.LookAt(playerTransform);
         if (Logging == EnumRegistry.EnemyDebugLogging.On)

@@ -16,7 +16,6 @@ public class BorderChecker : MonoBehaviour
             if (col.gameObject != this.gameObject && col.CompareTag("Wall"))
             {
                 Destroy(col.gameObject);
-                break;
             }
         }
     }

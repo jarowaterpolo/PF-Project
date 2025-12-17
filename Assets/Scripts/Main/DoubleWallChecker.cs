@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class DoubleWallChecker : MonoBehaviour
 {
+    public Collider[] overlaps;
     void Start()
     {
         if (!CompareTag("Wall")) return;
        
 
-        Collider[] overlaps = Physics.OverlapBox(
+        overlaps = Physics.OverlapBox(
             transform.position,
             transform.localScale / 3f * 0.9f, 
             transform.rotation
@@ -26,7 +27,7 @@ public class DoubleWallChecker : MonoBehaviour
                 {
                     Destroy(col.gameObject); // delete the other one
                 }
-                break;
+                //break;
             }
         }
     }
