@@ -9,13 +9,13 @@ using static UnityEngine.GraphicsBuffer;
 
 public class Enemy : MonoBehaviour
 {
-    private Rigidbody rb;
+    protected Rigidbody rb;
 
-    private float Spd;
+    protected float Spd;
 
     public float MVSpd;
 
-    private float Timer;
+    protected float Timer;
     public float Delay = 2f;
 
     public float MaxHP;
@@ -31,11 +31,11 @@ public class Enemy : MonoBehaviour
     public static bool deactivateShield = false;
 
     //Behavior Type
-    public EnumRegistry.EnemyBehavior currentBehavior = EnumRegistry.EnemyBehavior.Random;
+    [SerializeField] private EnumRegistry.EnemyBehavior currentBehavior = EnumRegistry.EnemyBehavior.Random;
 
     //player
-    private GameObject player;
-    private Transform playerTransform;
+    protected GameObject player;
+    protected Transform playerTransform;
 
     //Debugging
     public EnumRegistry.EnemyDebugLogging Logging = EnumRegistry.EnemyDebugLogging.Off;
